@@ -2,19 +2,25 @@
 ===
 
 ```
-interface IModel {
+type Score = number;
+```
 
+```
+interface Question {
+	getDescription(): string;
+	getType(): string;
+
+	playMedia(): void;
+	answer(...answers): Score;
 }
 
-interface IUser {
-	getId(): string;
-	getName(): string;
-	getEmail(): string;
-	getMobile(): string;
-	getPhone(): string;
-	getAddress(): string;
-	permissionInfos: UserPermission[];
-	...otherUserInfo;
-	...billingInfo; 
+interface Paper {
+	getQuestions(): Question[];
+	pdf(): Promise<string>;
+	grade(name): Score;
+}
+
+interface SolvedPaper {
+
 }
 ```

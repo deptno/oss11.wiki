@@ -10,7 +10,7 @@ Subject {
 	id: string;
 	name: string;
 	description: string;
-	supportedTypes: EProblem[];
+	supportedTypes: EQuestion[];
 }
 ```
 
@@ -26,9 +26,10 @@ User {
 	mobile: string;
 	phone: string;
 	address: string;
-	permissionInfos: UserPermission[];
+	permissions: UserPermission[];
 	...otherUserInfo;
 	...billingInfo; 
+}
 ```
 
 ## UserPermission
@@ -37,56 +38,64 @@ User {
 
 ```
 Permission {
-	name: EUserPermission[];
-	problems: Problem[];
+	id: string;
+	name: EUserPermission;
+	problems: Question[];
 	default?: boolean;	
 }
 ```
 
-## Problem
+## Question
 
 > 문제에 대한 타입으로
 
 ```
-Problem {
+Question {
 	id: string;
-	permissions: ProblemPermission[]; // 나중을 위해
-	data: IProblemData;
+	permissions: QuestionPermission[]; // 나중을 위해
 	difficulty: EDifficulty;
 	popularity: number;
-	owner: string; // UserId
+	producer: string; // UserId
+	...QuestionData;
 }
 ```
 
-## ProblemData
+## QuestionData
 
 > 문제에 대한 정보
 
+*문제안에 문제가 있을 경우 처리가 필요*
+
 ```
-ProblemData {
-	type: EProblem;
-	question: string;
-	answer: string;
+QuestionData {
+	type: EQuestion;
+	description: string; // 지문
+	questions: string[];
+	answers: any[];
+	resource: string[]; // url
 }
 ```
 
-## ExamPaper
+## Paper
 
 ```
-ExamPaper {
+Paper {
 	id: string;
 	name: string;
-	problems: Problem[];
+	problems: Question[];
 	timeout: number; // timestamp;
-	owner: string; // UserId
-	solve: ExamPaperSolve;
+	md: string; // UserId
 }
 ```
 
-## ExamPaperSolve
+## GradedPaper
+
+> 할당된 시험지에 대한 데이터
 
 ```
-ExamPaperSolve {
+GradedPaper {
+	id: string;
+	paperId: string; // paperId
 	solved: ESolved;
 	score: number;
 	maxScore: number;
